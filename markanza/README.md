@@ -45,6 +45,12 @@ markanza/
 └── vendor/qrcode.js      Librería de códigos QR (MIT, Kazuhiko Arase)
 ```
 
+## Diseño: Google Fonts
+
+- **Tipografía:** [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans).
+- **Iconos:** [Material Symbols Rounded](https://fonts.google.com/icons). Para usar otro icono, busca su nombre en esa página y agrégalo en `js/ui.js` (objeto `ICONS`).
+- Se cargan desde internet (`<link>` en `index.html`), así que **necesitas conexión** para verlos bien.
+
 ## Limitaciones de este prototipo (a propósito)
 
 - **Los datos se guardan solo en tu navegador** (`localStorage`). El enlace del catálogo funciona solo en el navegador donde lo creaste; en la versión real lo abrirá cualquiera.
