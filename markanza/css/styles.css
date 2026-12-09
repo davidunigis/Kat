@@ -51,6 +51,8 @@ a { color: inherit; }
 
 /* ---------- Formularios ---------- */
 .field { margin-bottom: 18px; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 12px; align-items: start; }
+.hint-tight { margin: -10px 0 18px; }
 .field label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 15px; }
 .opt { font-weight: 400; color: var(--muted); }
 .input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-size: 16px; min-height: 48px; transition: border-color .15s, box-shadow .15s; }
@@ -299,6 +301,9 @@ div.card { cursor: default; }
 .sheet-price { font-size: 24px; font-weight: 800; color: var(--brand); }
 .sheet-out { background: #FFF1F0; color: var(--danger); padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 14px; }
 .sheet-desc { color: var(--ink-2); white-space: pre-line; }
+.sheet-min { justify-self: start; display: inline-flex; align-items: center; gap: 8px; background: var(--brand-soft); font-weight: 700; padding: 8px 12px; border-radius: 10px; font-size: 14px; }
+.credit { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.credit a { text-decoration: underline; }
 .sheet-actions { display: grid; gap: 8px; margin-top: 8px; }
 
 /* ---------- Bienvenida ---------- */
@@ -329,14 +334,14 @@ div.card { cursor: default; }
 .hero .fine { font-size: 14px; color: var(--muted); }
 .phone-hero { transform: rotate(3deg); max-width: 300px; }
 .hero-screen { height: 520px; padding: 16px; background: #fff; }
-.mock-head { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; background: #7A4DD8; color: #fff; margin-bottom: 14px; }
+.mock-head { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; background: #2E8B57; color: #fff; margin-bottom: 14px; }
 .mock-head small { display: block; opacity: .85; font-size: 12px; }
-.mock-logo { width: 38px; height: 38px; border-radius: 11px; background: #fff; color: #7A4DD8; display: grid; place-items: center; font-weight: 800; }
+.mock-logo { width: 38px; height: 38px; border-radius: 11px; background: #fff; color: #2E8B57; display: grid; place-items: center; font-weight: 800; }
 .mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .mock-card { border: 1px solid #EEE8DC; border-radius: 14px; overflow: hidden; padding-bottom: 8px; }
 .mock-card img { aspect-ratio: 1; width: 100%; object-fit: cover; }
 .mock-card b { display: block; font-size: 13px; padding: 6px 10px 0; }
-.mock-card small { padding: 0 10px; color: #7A4DD8; font-weight: 800; }
+.mock-card small { padding: 0 10px; color: #2E8B57; font-weight: 800; }
 .mock-fab { position: absolute; right: 14px; bottom: 14px; background: var(--wa); color: #fff; font-weight: 800; padding: 11px 16px; border-radius: 99px; display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
 .steps { padding: 20px 0 56px; }
 .steps h2 { font-size: 30px; letter-spacing: -.02em; text-align: center; margin-bottom: 24px; }

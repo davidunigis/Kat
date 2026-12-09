@@ -2,6 +2,8 @@
 
 Prototipo de **Markanza**: una web app para que un negocio cree su catálogo de productos (fotos, precio, descripción) y lo comparta con un enlace. Sus clientes lo ven desde el celular y piden por WhatsApp.
 
+La demo está pensada para **locatarios y mayoristas de la Central de Abasto de México**: frutas, verduras, chiles, granos y hierbas, con precio por kilo, caja, costal o manojo, y pedido mínimo.
+
 Es HTML + CSS + JavaScript puro. **No hay que instalar nada** (ni Node, ni npm).
 
 ## Cómo abrirlo en Visual Studio Code
@@ -19,13 +21,13 @@ Haz doble clic en `index.html`. También funciona, porque no necesita servidor.
 
 | Pantalla | Qué hace |
 |---|---|
-| **Inicio** | Presentación. Botón **“Ver una demo con ejemplos”** carga una tienda de muestra (Casa Aurora). |
+| **Inicio** | Presentación. Botón **“Ver una demo de la Central de Abasto”** carga una tienda de muestra (Frutas y Verduras Don Beto) con 11 productos y fotos reales. |
 | **Bienvenida** | 3 pasos: nombre del negocio → WhatsApp → color y logo. |
 | **Productos** | Panel con estadísticas, buscador, categorías, marcar *Disponible/Agotado*, duplicar y eliminar. |
-| **Crear / editar producto** | Subir varias fotos (arrastrando o desde el celular), elegir portada, nombre, precio, categoría, descripción. Vista previa en vivo. |
+| **Crear / editar producto** | Subir varias fotos (arrastrando o desde el celular), elegir portada, nombre, precio, **unidad de venta** (kg, caja, costal, manojo…), **pedido mínimo**, categoría y descripción. Vista previa en vivo. |
 | **Mi negocio** | Nombre, frase, WhatsApp, moneda, color, logo y dirección. Vista previa en un teléfono. |
 | **Compartir** | Enlace con botón de copiar, mensaje listo para WhatsApp, **código QR descargable** y vista del cliente. |
-| **Catálogo público** (`#/c/<nombre>`) | Lo que ve el cliente final: búsqueda, categorías, galería de fotos y botón **“Pedir por WhatsApp”** con el mensaje ya escrito. |
+| **Catálogo público** (`#/c/<nombre>`) | Lo que ve el cliente final: búsqueda, categorías, galería de fotos y botón **“Pedir por WhatsApp”** con un mensaje de cotización ya escrito (producto, precio y unidad). |
 
 Las **estadísticas** (visitas y mensajes por WhatsApp) cuentan de verdad: abre tu catálogo con “Abrir como cliente” y verás subir los números en el panel.
 
@@ -36,7 +38,8 @@ markanza/
 ├── index.html            Página única; carga todo lo demás
 ├── css/styles.css        Todos los estilos
 ├── js/
-│   ├── utils.js          Ayudas: plantillas seguras, compresión de fotos, dinero…
+│   ├── utils.js          Ayudas: plantillas seguras, compresión de fotos, precios y unidades…
+│   ├── demo-photos.js    Fotos de Unsplash de la demo (enlaces y créditos)
 │   ├── store.js          Datos (aquí se cambiará localStorage por la base de datos)
 │   ├── ui.js             Iconos, avisos (toast) y ventanas de confirmación
 │   ├── views-catalog.js  Catálogo público (lo que ve el cliente final)
@@ -51,12 +54,16 @@ markanza/
 - **Iconos:** [Material Symbols Rounded](https://fonts.google.com/icons). Para usar otro icono, busca su nombre en esa página y agrégalo en `js/ui.js` (objeto `ICONS`).
 - Se cargan desde internet (`<link>` en `index.html`), así que **necesitas conexión** para verlos bien.
 
+## Fotos de la demo
+
+Las fotos de los productos de ejemplo son de [Unsplash](https://unsplash.com) y se cargan desde su servidor (también necesitan internet). Si una foto no carga, se muestra una imagen neutra. Los créditos están en [`CREDITS.md`](CREDITS.md) y aparecen en el detalle de cada producto.
+
 ## Limitaciones de este prototipo (a propósito)
 
 - **Los datos se guardan solo en tu navegador** (`localStorage`). El enlace del catálogo funciona solo en el navegador donde lo creaste; en la versión real lo abrirá cualquiera.
 - No hay cuentas de usuario ni contraseña.
 - Las fotos se reducen y comprimen (≈900 px) para caber en el almacenamiento del navegador (unos 5 MB). Verás un aviso si se llena.
-- El número de WhatsApp de la demo es ficticio.
+- El número de WhatsApp de la demo es ficticio, y los precios y productos son de ejemplo.
 - En *Mi negocio → Opciones del prototipo* puedes descargar una copia de tus datos, cargarla o borrar todo.
 
 ## Siguiente fase: versión real

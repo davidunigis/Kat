@@ -40,8 +40,8 @@
   views.landing = function (el) {
     document.title = 'Markanza — Tu catálogo, listo para compartir';
     const has = store.hasBusiness();
-    const A = MZ.art;
-    const tiles = [['vela', '#B79CED', '#6C4AB6', 'Vela de lavanda', '$18'], ['taza', '#F7B267', '#E4572E', 'Taza esmaltada', '$24'], ['planta', '#8FD694', '#2E8B57', 'Macetero', '$15'], ['bolso', '#F4A6B7', '#C2417A', 'Bolso de tela', '$14']];
+    const P = MZ.DEMO_PHOTOS;
+    const tiles = [['aguacate', 'Aguacate Hass', '$52 / kg'], ['jitomate', 'Jitomate saladette', '$360 / caja'], ['limon', 'Limón persa', '$28 / kg'], ['papa', 'Papa blanca', '$540 / costal']];
     MZ.mount(el, html`
       <div class="landing">
         <header class="l-nav">
@@ -50,21 +50,21 @@
         </header>
         <section class="hero">
           <div class="hero-copy">
-            <span class="pill">${icon('sparkle', 16)} Sin saber de tecnología</span>
-            <h1>Tu catálogo listo en <em>minutos</em>, no en semanas.</h1>
-            <p>Sube tus fotos, escribe lo básico y comparte un enlace. Tus clientes ven tus productos y te escriben directo por WhatsApp.</p>
+            <span class="pill">${icon('sparkle', 16)} Hecho para locatarios y mayoristas</span>
+            <h1>Tu catálogo de mayoreo, listo en <em>minutos</em>.</h1>
+            <p>Sube fotos de tu mercancía, pon el precio por kilo, caja o costal y comparte un enlace. Tus clientes ven lo que tienes hoy y te escriben directo por WhatsApp.</p>
             <div class="hero-cta">
               <a class="btn btn-primary btn-lg" href="${has ? '#/panel' : '#/bienvenida'}">${has ? 'Continuar con mi catálogo' : 'Crear mi catálogo gratis'} ${icon('arrow', 20)}</a>
-              <button class="btn btn-ghost btn-lg" data-act="demo">Ver una demo con ejemplos</button>
+              <button class="btn btn-ghost btn-lg" data-act="demo">Ver una demo de la Central de Abasto</button>
             </div>
             <p class="fine">Prototipo de prueba: todo se guarda solo en este navegador.</p>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="phone phone-hero">
               <div class="phone-screen hero-screen">
-                <div class="mock-head"><span class="mock-logo">C</span><div><b>Casa Aurora</b><small>Objetos hechos a mano</small></div></div>
+                <div class="mock-head"><span class="mock-logo">D</span><div><b>Frutas y Verduras Don Beto</b><small>Central de Abasto · Mayoreo</small></div></div>
                 <div class="mock-grid">
-                  ${tiles.map((t) => html`<div class="mock-card"><img src="${A(t[0], t[1], t[2])}" alt=""><b>${t[3]}</b><small>${t[4]}</small></div>`)}
+                  ${tiles.map((t) => html`<div class="mock-card"><img src="${MZ.unsplash(P[t[0]].raw, 300)}" alt="" data-fb><b>${t[1]}</b><small>${t[2]}</small></div>`)}
                 </div>
                 <div class="mock-fab">${icon('chat', 18)} Escríbenos</div>
               </div>
@@ -74,9 +74,9 @@
         <section class="steps">
           <h2>Tres pasos y listo</h2>
           <ol>
-            <li><span>1</span><h3>Sube tus fotos</h3><p>Arrástralas o tómalas con el celular. Nosotros las optimizamos.</p></li>
-            <li><span>2</span><h3>Escribe lo básico</h3><p>Nombre, precio y una descripción corta. Nada más.</p></li>
-            <li><span>3</span><h3>Comparte tu enlace</h3><p>Por WhatsApp, redes o con un código QR. Tus clientes piden con un toque.</p></li>
+            <li><span>1</span><h3>Sube fotos de tu mercancía</h3><p>Tómalas con el celular, en tu puesto. Nosotros las optimizamos.</p></li>
+            <li><span>2</span><h3>Pon precio y unidad</h3><p>Por kilo, caja, costal o manojo, y tu pedido mínimo.</p></li>
+            <li><span>3</span><h3>Comparte tu enlace</h3><p>Por WhatsApp o con un código QR. Tus clientes cotizan con un toque.</p></li>
           </ol>
         </section>
         <footer class="l-foot">Markanza · prototipo</footer>
@@ -101,15 +101,15 @@
         html`<h1>¿Cómo se llama tu negocio?</h1>
           <p class="lead">Este nombre aparecerá arriba de tu catálogo.</p>
           <div class="field ${error ? 'has-error' : ''}">
-            <input class="input input-lg" id="name" value="${d.name}" placeholder="Ej. Casa Aurora" autocomplete="off" maxlength="40" aria-label="Nombre del negocio">
+            <input class="input input-lg" id="name" value="${d.name}" placeholder="Ej. Frutas y Verduras Don Beto" autocomplete="off" maxlength="40" aria-label="Nombre del negocio">
             ${error ? html`<p class="error">${error}</p>` : ''}
           </div>
           <p class="addr">Tu dirección será <b>markanza.com/<span id="slug">${MZ.slugify(d.name) || 'tu-negocio'}</span></b></p>`,
         html`<h1>¿Cuál es tu WhatsApp?</h1>
           <p class="lead">Aquí te llegarán los pedidos de tus clientes. Puedes cambiarlo cuando quieras.</p>
           <div class="field ${error ? 'has-error' : ''}">
-            <input class="input input-lg" id="wa" type="tel" inputmode="tel" value="${d.whatsapp}" placeholder="+57 300 123 4567" aria-label="Número de WhatsApp">
-            ${error ? html`<p class="error">${error}</p>` : html`<p class="hint">Escríbelo con el código de tu país.</p>`}
+            <input class="input input-lg" id="wa" type="tel" inputmode="tel" value="${d.whatsapp}" placeholder="+52 55 1234 5678" aria-label="Número de WhatsApp">
+            ${error ? html`<p class="error">${error}</p>` : html`<p class="hint">Escríbelo con el código de país. México es +52.</p>`}
           </div>`,
         html`<h1>Dale tu estilo</h1>
           <p class="lead">Elige un color. Opcionalmente, sube tu logo.</p>
@@ -153,7 +153,7 @@
         if (!d.name.trim()) return render('Escribe el nombre de tu negocio para continuar.');
         d.name = d.name.trim();
       }
-      if (step === 1 && d.whatsapp && MZ.digits(d.whatsapp).length < 8) return render('Parece incompleto. Incluye el código de país, por ejemplo +57 300 123 4567.');
+      if (step === 1 && d.whatsapp && MZ.digits(d.whatsapp).length < 8) return render('Parece incompleto. Incluye el código de país, por ejemplo +52 55 1234 5678.');
       if (step < 2) { step++; return render(); }
       const ok = store.createBusiness({ name: d.name, slug: d.name, whatsapp: MZ.digits(d.whatsapp), color: d.color, logo: d.logo });
       if (!ok) return;
@@ -201,16 +201,16 @@
     const view = { q: '', cat: '' };
 
     function adminCard(p) {
-      const img = p.images[0] || MZ.art('foto', '#D9D2C5', '#B8AF9F');
+      const img = p.images[0] || MZ.fallbackArt();
       return html`
         <article class="pcard ${p.available ? '' : 'is-off'}" data-id="${p.id}">
           <button class="pimg" data-act="edit" aria-label="Editar ${p.name}">
-            <img src="${img}" alt="" loading="lazy">
+            <img src="${img}" alt="" loading="lazy" data-fb>
             ${p.available ? '' : html`<span class="badge-out">Agotado</span>`}
           </button>
           <div class="pbody">
             <h3>${p.name}</h3>
-            <p class="price">${p.price === '' ? 'Consultar precio' : MZ.money(p.price, b.currency)}</p>
+            <p class="price">${MZ.priceLabel(p, b.currency)}</p>
             <div class="prow">
               <label class="switch"><input type="checkbox" data-act="toggle" ${raw(p.available ? 'checked' : '')}><span class="track"></span><span class="switch-label">${p.available ? 'Disponible' : 'Agotado'}</span></label>
               <span class="icons">
@@ -330,7 +330,7 @@
     document.title = (isNew ? 'Nuevo producto' : 'Editar producto') + ' — Markanza';
 
     const draft = isNew
-      ? { id: MZ.uid(), name: '', price: '', category: '', desc: '', available: true, images: [], createdAt: Date.now() }
+      ? { id: MZ.uid(), name: '', price: '', unit: 'kg', minOrder: '', category: '', desc: '', available: true, images: [], createdAt: Date.now() }
       : JSON.parse(JSON.stringify(existing));
     let dirty = false, busy = 0;
     const cats = store.categories();
@@ -356,23 +356,33 @@
             <h2><span class="num">2</span> Datos del producto</h2>
             <div class="field" id="f-name">
               <label for="name">Nombre</label>
-              <input class="input" id="name" maxlength="60" placeholder="Ej. Vela de lavanda" value="${draft.name}" autocomplete="off">
+              <input class="input" id="name" maxlength="60" placeholder="Ej. Jitomate saladette" value="${draft.name}" autocomplete="off">
               <p class="error" hidden></p>
             </div>
-            <div class="field" id="f-price">
-              <label for="price">Precio <span class="opt">(opcional)</span></label>
-              <div class="affix"><span>${b.currency}</span><input class="input" id="price" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${draft.price}"></div>
-              <p class="error" hidden></p>
-              <p class="hint">Si lo dejas vacío, tus clientes verán “Consultar precio”.</p>
+            <div class="row2">
+              <div class="field" id="f-price">
+                <label for="price">Precio <span class="opt">(opcional)</span></label>
+                <div class="affix"><span>${b.currency}</span><input class="input" id="price" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${draft.price}"></div>
+                <p class="error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="unit">Se vende por</label>
+                <select class="input" id="unit">${MZ.UNITS.map((u) => html`<option ${raw(u === draft.unit ? 'selected' : '')}>${u}</option>`)}</select>
+              </div>
+            </div>
+            <p class="hint hint-tight">Si dejas el precio vacío, tus clientes verán “Consultar precio”.</p>
+            <div class="field">
+              <label for="minOrder">Pedido mínimo <span class="opt">(opcional)</span></label>
+              <input class="input" id="minOrder" maxlength="30" placeholder="Ej. 20 kg, 1 caja o 50 manojos" value="${draft.minOrder || ''}" autocomplete="off">
             </div>
             <div class="field">
               <label for="category">Categoría <span class="opt">(opcional)</span></label>
-              <input class="input" id="category" maxlength="30" placeholder="Ej. Hogar, Ropa, Postres" value="${draft.category}" autocomplete="off">
+              <input class="input" id="category" maxlength="30" placeholder="Ej. Frutas, Verduras, Chiles" value="${draft.category}" autocomplete="off">
               ${cats.length ? html`<div class="chips mini" id="catchips">${cats.map((c) => html`<button type="button" class="chip" data-cat="${c}">${c}</button>`)}</div>` : ''}
             </div>
             <div class="field">
               <label for="desc">Descripción <span class="opt">(opcional)</span></label>
-              <textarea class="input" id="desc" rows="4" maxlength="400" placeholder="Cuenta en pocas palabras qué es, de qué material, medidas…">${draft.desc}</textarea>
+              <textarea class="input" id="desc" rows="4" maxlength="400" placeholder="Calidad, calibre, origen, cómo se empaca…">${draft.desc}</textarea>
             </div>
             <label class="switch switch-lg"><input type="checkbox" id="available" ${raw(draft.available ? 'checked' : '')}><span class="track"></span><span class="switch-label">Disponible para la venta</span></label>
           </section>
@@ -434,7 +444,8 @@
     }
     function save(another) {
       if (!validate()) return;
-      const p = { ...draft, name: draft.name.trim(), category: draft.category.trim(), desc: draft.desc.trim(), price: draft.price === '' ? '' : Number(draft.price) };
+      const p = { ...draft, name: draft.name.trim(), category: draft.category.trim(), desc: draft.desc.trim(), minOrder: (draft.minOrder || '').trim(), price: draft.price === '' ? '' : Number(draft.price) };
+      if (!p.images.some((src) => /^https:\/\/images\.unsplash\.com\//.test(src))) delete p.credits;
       if (!store.saveProduct(p)) return;
       dirty = false;
       ui.toast(another ? 'Guardado. Agrega el siguiente.' : '¡Producto guardado!');
@@ -446,7 +457,7 @@
     }
 
     el.oninput = (e) => {
-      const map = { name: 'name', price: 'price', category: 'category', desc: 'desc' };
+      const map = { name: 'name', price: 'price', category: 'category', desc: 'desc', minOrder: 'minOrder' };
       if (!map[e.target.id]) return;
       draft[map[e.target.id]] = e.target.value; dirty = true;
       if (e.target.id === 'name' || e.target.id === 'price') clearErrors();
@@ -454,6 +465,7 @@
     };
     el.onchange = (e) => {
       if (e.target.id === 'available') { draft.available = e.target.checked; dirty = true; drawPreview(); }
+      if (e.target.id === 'unit') { draft.unit = e.target.value; dirty = true; drawPreview(); }
       if (e.target.id === 'file') { addFiles(e.target.files); e.target.value = ''; }
     };
     el.onclick = (e) => {
@@ -496,9 +508,9 @@
             <div class="field" id="f-name"><label for="name">Nombre del negocio</label>
               <input class="input" id="name" maxlength="40" value="${d.name}"><p class="error" hidden></p></div>
             <div class="field"><label for="tagline">Frase corta <span class="opt">(opcional)</span></label>
-              <input class="input" id="tagline" maxlength="70" placeholder="Ej. Objetos hechos a mano" value="${d.tagline}"></div>
+              <input class="input" id="tagline" maxlength="70" placeholder="Ej. Mayoreo · Central de Abasto, Nave C" value="${d.tagline}"></div>
             <div class="field" id="f-wa"><label for="wa">WhatsApp para pedidos</label>
-              <input class="input" id="wa" type="tel" inputmode="tel" placeholder="+57 300 123 4567" value="${d.whatsapp ? '+' + d.whatsapp : ''}">
+              <input class="input" id="wa" type="tel" inputmode="tel" placeholder="+52 55 1234 5678" value="${d.whatsapp ? '+' + d.whatsapp : ''}">
               <p class="error" hidden></p><p class="hint">Con código de país. Aquí te llegan los mensajes de tus clientes.</p></div>
             <div class="field"><label for="currency">Moneda</label>
               <select class="input" id="currency">${CURRENCIES.map((c) => html`<option ${raw(c === d.currency ? 'selected' : '')}>${c}</option>`)}</select></div>
@@ -552,7 +564,7 @@
       el.querySelectorAll('.has-error').forEach((x) => { x.classList.remove('has-error'); const p = x.querySelector('.error'); if (p) p.hidden = true; });
       if (!d.name.trim()) return err('name', 'Tu negocio necesita un nombre.');
       const wa = MZ.digits(d.whatsapp);
-      if (wa && wa.length < 8) return err('wa', 'Parece incompleto. Incluye el código de país.');
+      if (wa && wa.length < 8) return err('wa', 'Parece incompleto. Incluye el código de país (México: +52).');
       const slug = MZ.slugify(d.slug);
       if (!slug) return err('slug', 'Escribe una dirección con letras o números.');
       if (store.updateBusiness({ name: d.name.trim(), tagline: d.tagline.trim(), whatsapp: wa, currency: d.currency, color: d.color, logo: d.logo, slug })) {

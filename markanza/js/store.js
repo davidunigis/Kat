@@ -122,20 +122,25 @@
     },
 
     loadDemo() {
-      const A = MZ.art;
-      const mk = (name, price, category, desc, emoji, c1, c2, available = true, extra = []) => ({
-        id: MZ.uid(), name, price, category, desc, available,
-        images: [A(emoji, c1, c2)].concat(extra), createdAt: Date.now(),
+      const P = MZ.DEMO_PHOTOS;
+      const mk = (key, name, price, unit, minOrder, category, desc, available = true) => ({
+        id: MZ.uid(), name, price, unit, minOrder, category, desc, available,
+        images: [MZ.unsplash(P[key].raw, 800)],
+        credits: [{ author: P[key].author, authorUrl: P[key].authorUrl, pageUrl: P[key].pageUrl }],
+        createdAt: Date.now(),
       });
       const products = [
-        mk('Vela de soja y lavanda', 18, 'Hogar', 'Vela artesanal de cera de soja con aroma a lavanda. Dura más de 40 horas. Frasco de vidrio reutilizable.', 'vela', '#B79CED', '#6C4AB6', true, [A('vela', '#CDB4F0', '#8B6FD0')]),
-        mk('Taza de cerámica esmaltada', 24, 'Hogar', 'Hecha y pintada a mano. Cada pieza es única. Apta para microondas y lavavajillas. Capacidad 350 ml.', 'taza', '#F7B267', '#E4572E', true, [A('taza', '#FAD4A0', '#F08A4B')]),
-        mk('Macetero de barro con plato', 15, 'Plantas', 'Macetero de barro natural, ideal para suculentas y cactus. Incluye plato. Diámetro 14 cm.', 'planta', '#8FD694', '#2E8B57'),
-        mk('Cuaderno artesanal A5', 12, 'Papelería', 'Tapa dura cosida a mano con 120 hojas lisas de papel reciclado. Perfecto para notas o bocetos.', 'cuaderno', '#7FC8F8', '#2B6CB0'),
-        mk('Jabón de avena y miel', 8, 'Cuidado personal', 'Jabón natural en barra, suave para piel sensible. Sin parabenos. 90 g.', 'jabon', '#FFE29A', '#F6AD55'),
-        mk('Canasta tejida a mano', 35, 'Hogar', 'Canasta de fibra natural tejida por artesanas locales. Muy resistente, perfecta para organizar o decorar.', 'canasta', '#E9C9A0', '#B5835A', false),
-        mk('Lámpara de mesa cálida', 42, 'Hogar', 'Lámpara con base de madera y luz cálida regulable. Bombilla LED incluida.', 'lampara', '#FFD6A5', '#FF8E53'),
-        mk('Bolso de tela reutilizable', 14, 'Accesorios', 'Bolso de algodón grueso con asa larga. Cabe de todo y se lava en lavadora.', 'bolso', '#F4A6B7', '#C2417A'),
+        mk('aguacate', 'Aguacate Hass', 52, 'kg', '20 kg', 'Frutas', 'Aguacate Hass de Michoacán, calibre 18-20, listo para madurar en 3 a 5 días. Se entrega en caja de 10 kg.'),
+        mk('jitomate', 'Jitomate saladette', 360, 'caja', '1 caja (20 kg)', 'Verduras', 'Jitomate saladette de primera, firme y de color parejo. Ideal para salsas y restaurantes. Caja de 20 kg.'),
+        mk('limon', 'Limón persa', 28, 'kg', '25 kg', 'Frutas', 'Limón persa sin semilla, jugoso y de cáscara delgada. Venta por kilo o por costal de 40 kg.'),
+        mk('cebolla', 'Cebolla blanca', 620, 'costal', '1 costal', 'Verduras', 'Cebolla blanca mediana, seca y limpia. Costal de 25 kg.'),
+        mk('jalapeno', 'Chile serrano', 38, 'kg', '10 kg', 'Chiles', 'Chile serrano fresco, picoso y de buen tamaño. Se surte diario desde la madrugada.'),
+        mk('chiles', 'Chile de árbol seco', 210, 'kg', '5 kg', 'Chiles', 'Chile de árbol seco, limpio y muy picoso. Ideal para salsas y aderezos. Bulto de 10 kg o por kilo.'),
+        mk('nopal', 'Nopal fresco', 35, 'kg', '10 kg', 'Verduras', 'Nopal tierno en penca, recién cortado. Se vende por kilo o en bulto de 20 kg.'),
+        mk('mango', 'Mango Tommy y Kent', 420, 'caja', '1 caja (15 kg)', 'Frutas', 'Mango de temporada, dulce y de buen tamaño. Fuera de temporada: regresa a partir de marzo.', false),
+        mk('papa', 'Papa blanca', 540, 'costal', '1 costal', 'Verduras', 'Papa blanca lavada, mediana, ideal para freír y guisar. Costal de 20 kg.'),
+        mk('frijol', 'Frijol negro', 38, 'kg', '25 kg', 'Granos', 'Frijol negro nuevo, limpio y sin piedra. Costal de 30 kg.'),
+        mk('cilantro', 'Cilantro', 12, 'manojo', '50 manojos', 'Hierbas', 'Cilantro fresco, manojo grande y bien surtido. Llega todos los días en la mañana.'),
       ];
       const days = {};
       const seed = [14, 9, 21, 17, 26, 19, 31, 24, 18, 29, 35, 27, 33, 41];
@@ -144,8 +149,8 @@
       products.forEach((p, i) => { byProduct[p.id] = { views: 12 + ((i * 7) % 19), clicks: 2 + ((i * 3) % 6) }; });
       state = {
         business: {
-          name: 'Casa Aurora', slug: 'casa-aurora', whatsapp: '5700000000', color: '#7A4DD8', logo: '',
-          tagline: 'Objetos hechos a mano para tu hogar', currency: '$',
+          name: 'Frutas y Verduras Don Beto', slug: 'don-beto', whatsapp: '525500000000', color: '#2E8B57', logo: '',
+          tagline: 'Mayoreo y medio mayoreo · Central de Abasto', currency: '$',
         },
         products,
         stats: { visits: Object.values(days).reduce((a, b) => a + b, 0), clicks: 38, days, byProduct },

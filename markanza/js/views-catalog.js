@@ -4,8 +4,8 @@
   const { html, raw, icon, store } = MZ;
   MZ.views = MZ.views || {};
 
-  const cover = (p) => (p.images && p.images[0]) || MZ.art('foto', '#D9D2C5', '#B8AF9F');
-  const priceLabel = (p, b) => (p.price === '' || p.price === null || p.price === undefined ? 'Consultar precio' : MZ.money(p.price, b.currency));
+  const cover = (p) => (p.images && p.images[0]) || MZ.fallbackArt();
+  const priceLabel = (p, b) => MZ.priceLabel(p, b.currency);
 
   /* Tarjeta de producto (también se usa en la vista previa del editor) */
   MZ.productCard = (p, b, { tag = 'button' } = {}) => {
@@ -13,7 +13,7 @@
     return html`
       <${raw(tag)} class="card" ${raw(attrs)}>
         <span class="card-img">
-          <img src="${cover(p)}" alt="" loading="lazy">
+          <img src="${cover(p)}" alt="" loading="lazy" data-fb>
           ${p.available ? '' : html`<span class="badge-out">Agotado</span>`}
         </span>
         <span class="card-info">
@@ -21,6 +21,15 @@
           <span class="card-price">${priceLabel(p, b)}</span>
         </span>
       </${raw(tag)}>`;
+  };
+
+  /* Crédito de las fotos de Unsplash (lo exige su licencia del API) */
+  const UTM = '?utm_source=markanza&utm_medium=referral';
+  const creditLine = (p) => {
+    const list = (p.credits || []).filter((c) => c && c.author);
+    const uniq = list.filter((c, i) => list.findIndex((x) => x.author === c.author) === i);
+    if (!uniq.length) return '';
+    return html`<p class="credit">Foto: ${uniq.map((c, i) => html`${i ? ', ' : ''}<a href="${c.authorUrl}" target="_blank" rel="noopener">${c.author}</a>`)} en <a href="https://unsplash.com/${UTM}" target="_blank" rel="noopener">Unsplash</a></p>`;
   };
 
   const waUrl = (b, text) => `https://wa.me/${MZ.digits(b.whatsapp)}?text=${encodeURIComponent(text)}`;
@@ -69,7 +78,7 @@
         <main class="cat-grid" data-grid></main>
         <footer class="cat-foot">Catálogo creado con <strong>Markanza</strong></footer>
         ${hasWa
-          ? html`<a class="fab" data-fab href="${waUrl(b, `Hola ${b.name}, vi tu catálogo y quisiera más información.`)}" target="_blank" rel="noopener">${icon('chat', 22)}<span>Escríbenos</span></a>`
+          ? html`<a class="fab" data-fab href="${waUrl(b, `Hola ${b.name}, vi tu catálogo y quisiera una cotización.`)}" target="_blank" rel="noopener">${icon('chat', 22)}<span>Escríbenos</span></a>`
           : ''}
       </div>`.s;
 
@@ -100,22 +109,24 @@
       if (!preview && !silent) store.trackProductView(id);
 
       const imgs = p.images && p.images.length ? p.images : [cover(p)];
-      const msg = `Hola ${b.name}, vi tu catálogo y me interesa:\n*${p.name}*${p.price === '' ? '' : ' — ' + priceLabel(p, b)}\n¿Está disponible?`;
+      const msg = `Hola ${b.name}, vi tu catálogo y quiero cotizar:\n*${p.name}*${p.price === '' ? '' : ' — ' + priceLabel(p, b)}\n¿Qué cantidad manejan y hay disponible?`;
       const wrap = document.createElement('div');
       wrap.className = 'sheet-backdrop';
       wrap.innerHTML = html`
         <div class="sheet" role="dialog" aria-modal="true" aria-label="${p.name}">
           <button class="sheet-close" data-close aria-label="Cerrar">${icon('x', 20)}</button>
           <div class="gallery" data-gallery>
-            ${imgs.map((src, i) => html`<img src="${src}" alt="${p.name} — foto ${i + 1}">`)}
+            ${imgs.map((src, i) => html`<img src="${src}" alt="${p.name} — foto ${i + 1}" data-fb>`)}
           </div>
           ${imgs.length > 1 ? html`<div class="dots" data-dots>${imgs.map((_, i) => html`<i class="${i === 0 ? 'on' : ''}"></i>`)}</div>` : ''}
           <div class="sheet-body">
             ${p.category ? html`<span class="sheet-cat">${p.category}</span>` : ''}
             <h2>${p.name}</h2>
             <p class="sheet-price">${priceLabel(p, b)}</p>
-            ${p.available ? '' : html`<p class="sheet-out">Agotado por ahora — escríbenos y te avisamos cuando llegue.</p>`}
+            ${p.minOrder ? html`<p class="sheet-min">${icon('box', 18)} Pedido mínimo: ${p.minOrder}</p>` : ''}
+            ${p.available ? '' : html`<p class="sheet-out">No disponible por ahora. Escríbenos y te avisamos cuándo regresa.</p>`}
             ${p.desc ? html`<p class="sheet-desc">${p.desc}</p>` : ''}
+            ${creditLine(p)}
             <div class="sheet-actions">
               ${hasWa
                 ? html`<a class="btn btn-wa btn-lg" data-wa href="${waUrl(b, msg)}" target="_blank" rel="noopener">${icon('chat', 20)} ${p.available ? 'Pedir por WhatsApp' : 'Preguntar por WhatsApp'}</a>`
