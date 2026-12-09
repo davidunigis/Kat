@@ -128,14 +128,14 @@
         images: [A(emoji, c1, c2)].concat(extra), createdAt: Date.now(),
       });
       const products = [
-        mk('Vela de soja y lavanda', 18, 'Hogar', 'Vela artesanal de cera de soja con aroma a lavanda. Dura más de 40 horas. Frasco de vidrio reutilizable.', '🕯️', '#B79CED', '#6C4AB6', true, [A('🌿', '#CDB4F0', '#8B6FD0')]),
-        mk('Taza de cerámica esmaltada', 24, 'Hogar', 'Hecha y pintada a mano. Cada pieza es única. Apta para microondas y lavavajillas. Capacidad 350 ml.', '☕', '#F7B267', '#E4572E', true, [A('🍵', '#FAD4A0', '#F08A4B')]),
-        mk('Macetero de barro con plato', 15, 'Plantas', 'Macetero de barro natural, ideal para suculentas y cactus. Incluye plato. Diámetro 14 cm.', '🪴', '#8FD694', '#2E8B57'),
-        mk('Cuaderno artesanal A5', 12, 'Papelería', 'Tapa dura cosida a mano con 120 hojas lisas de papel reciclado. Perfecto para notas o bocetos.', '📓', '#7FC8F8', '#2B6CB0'),
-        mk('Jabón de avena y miel', 8, 'Cuidado personal', 'Jabón natural en barra, suave para piel sensible. Sin parabenos. 90 g.', '🧼', '#FFE29A', '#F6AD55'),
-        mk('Canasta tejida a mano', 35, 'Hogar', 'Canasta de fibra natural tejida por artesanas locales. Muy resistente, perfecta para organizar o decorar.', '🧺', '#E9C9A0', '#B5835A', false),
-        mk('Lámpara de mesa cálida', 42, 'Hogar', 'Lámpara con base de madera y luz cálida regulable. Bombilla LED incluida.', '💡', '#FFD6A5', '#FF8E53'),
-        mk('Bolso de tela reutilizable', 14, 'Accesorios', 'Bolso de algodón grueso con asa larga. Cabe de todo y se lava en lavadora.', '👜', '#F4A6B7', '#C2417A'),
+        mk('Vela de soja y lavanda', 18, 'Hogar', 'Vela artesanal de cera de soja con aroma a lavanda. Dura más de 40 horas. Frasco de vidrio reutilizable.', 'vela', '#B79CED', '#6C4AB6', true, [A('vela', '#CDB4F0', '#8B6FD0')]),
+        mk('Taza de cerámica esmaltada', 24, 'Hogar', 'Hecha y pintada a mano. Cada pieza es única. Apta para microondas y lavavajillas. Capacidad 350 ml.', 'taza', '#F7B267', '#E4572E', true, [A('taza', '#FAD4A0', '#F08A4B')]),
+        mk('Macetero de barro con plato', 15, 'Plantas', 'Macetero de barro natural, ideal para suculentas y cactus. Incluye plato. Diámetro 14 cm.', 'planta', '#8FD694', '#2E8B57'),
+        mk('Cuaderno artesanal A5', 12, 'Papelería', 'Tapa dura cosida a mano con 120 hojas lisas de papel reciclado. Perfecto para notas o bocetos.', 'cuaderno', '#7FC8F8', '#2B6CB0'),
+        mk('Jabón de avena y miel', 8, 'Cuidado personal', 'Jabón natural en barra, suave para piel sensible. Sin parabenos. 90 g.', 'jabon', '#FFE29A', '#F6AD55'),
+        mk('Canasta tejida a mano', 35, 'Hogar', 'Canasta de fibra natural tejida por artesanas locales. Muy resistente, perfecta para organizar o decorar.', 'canasta', '#E9C9A0', '#B5835A', false),
+        mk('Lámpara de mesa cálida', 42, 'Hogar', 'Lámpara con base de madera y luz cálida regulable. Bombilla LED incluida.', 'lampara', '#FFD6A5', '#FF8E53'),
+        mk('Bolso de tela reutilizable', 14, 'Accesorios', 'Bolso de algodón grueso con asa larga. Cabe de todo y se lava en lavadora.', 'bolso', '#F4A6B7', '#C2417A'),
       ];
       const days = {};
       const seed = [14, 9, 21, 17, 26, 19, 31, 24, 18, 29, 35, 27, 33, 41];

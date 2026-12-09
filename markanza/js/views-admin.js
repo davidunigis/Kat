@@ -41,7 +41,7 @@
     document.title = 'Markanza — Tu catálogo, listo para compartir';
     const has = store.hasBusiness();
     const A = MZ.art;
-    const tiles = [['🕯️', '#B79CED', '#6C4AB6', 'Vela de lavanda', '$18'], ['☕', '#F7B267', '#E4572E', 'Taza esmaltada', '$24'], ['🪴', '#8FD694', '#2E8B57', 'Macetero', '$15'], ['👜', '#F4A6B7', '#C2417A', 'Bolso de tela', '$14']];
+    const tiles = [['vela', '#B79CED', '#6C4AB6', 'Vela de lavanda', '$18'], ['taza', '#F7B267', '#E4572E', 'Taza esmaltada', '$24'], ['planta', '#8FD694', '#2E8B57', 'Macetero', '$15'], ['bolso', '#F4A6B7', '#C2417A', 'Bolso de tela', '$14']];
     MZ.mount(el, html`
       <div class="landing">
         <header class="l-nav">
@@ -201,7 +201,7 @@
     const view = { q: '', cat: '' };
 
     function adminCard(p) {
-      const img = p.images[0] || MZ.art('🛍️', '#E5E0D8', '#C9C2B6');
+      const img = p.images[0] || MZ.art('foto', '#D9D2C5', '#B8AF9F');
       return html`
         <article class="pcard ${p.available ? '' : 'is-off'}" data-id="${p.id}">
           <button class="pimg" data-act="edit" aria-label="Editar ${p.name}">
@@ -257,13 +257,13 @@
       if (!s.products.length) {
         grid.innerHTML = html`
           <div class="empty">
-            <span class="empty-art">📸</span>
+            <span class="empty-art">${icon('camera', 40)}</span>
             <h2>Agrega tu primer producto</h2>
             <p>Sube una foto, ponle nombre y precio. Toma menos de un minuto.</p>
             <a class="btn btn-primary btn-lg" href="#/producto/nuevo">${icon('plus', 20)} Agregar producto</a>
           </div>`.s;
       } else if (!list.length) {
-        grid.innerHTML = html`<div class="empty"><span class="empty-art">🔎</span><p>No hay productos con ese nombre.</p></div>`.s;
+        grid.innerHTML = html`<div class="empty"><span class="empty-art">${icon('search', 40)}</span><p>No hay productos con ese nombre.</p></div>`.s;
       } else {
         grid.innerHTML = list.map((p) => adminCard(p).s).join('');
       }
@@ -276,7 +276,7 @@
       const cats = store.categories();
       MZ.mount(el, shell('panel', html`
         <div class="page-head">
-          <div><h1>Hola, ${b.name} 👋</h1><p class="sub">Aquí administras todo lo que ven tus clientes.</p></div>
+          <div><h1>Hola, ${b.name}</h1><p class="sub">Aquí administras todo lo que ven tus clientes.</p></div>
           <a class="btn btn-primary btn-lg hide-xs" href="#/producto/nuevo">${icon('plus', 20)} Agregar producto</a>
         </div>
         <div id="check"></div>
@@ -608,7 +608,7 @@
     const b = store.get().business;
     document.title = 'Compartir — Markanza';
     const url = catalogUrl(b);
-    const defaultMsg = `¡Hola! 👋 Mira el catálogo de ${b.name}:`;
+    const defaultMsg = `¡Hola! Mira el catálogo de ${b.name}:`;
     let qr;
     try { qr = qrcode(0, 'M'); qr.addData(url); qr.make(); } catch (_) { qr = null; }
 

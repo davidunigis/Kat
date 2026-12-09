@@ -4,7 +4,7 @@
   const { html, raw, icon, store } = MZ;
   MZ.views = MZ.views || {};
 
-  const cover = (p) => (p.images && p.images[0]) || MZ.art('🛍️', '#E5E0D8', '#C9C2B6');
+  const cover = (p) => (p.images && p.images[0]) || MZ.art('foto', '#D9D2C5', '#B8AF9F');
   const priceLabel = (p, b) => (p.price === '' || p.price === null || p.price === undefined ? 'Consultar precio' : MZ.money(p.price, b.currency));
 
   /* Tarjeta de producto (también se usa en la vista previa del editor) */
@@ -69,7 +69,7 @@
         <main class="cat-grid" data-grid></main>
         <footer class="cat-foot">Catálogo creado con <strong>Markanza</strong></footer>
         ${hasWa
-          ? html`<a class="fab" data-fab href="${waUrl(b, `Hola ${b.name} 👋 Vi tu catálogo y quisiera más información.`)}" target="_blank" rel="noopener">${icon('chat', 22)}<span>Escríbenos</span></a>`
+          ? html`<a class="fab" data-fab href="${waUrl(b, `Hola ${b.name}, vi tu catálogo y quisiera más información.`)}" target="_blank" rel="noopener">${icon('chat', 22)}<span>Escríbenos</span></a>`
           : ''}
       </div>`.s;
 
@@ -82,9 +82,9 @@
         (p) => (!view.cat || p.category === view.cat) && (!q || MZ.norm(p.name + ' ' + p.desc + ' ' + p.category).includes(q))
       );
       if (!products.length) {
-        grid.innerHTML = html`<div class="cat-empty"><span>🛍️</span><p>Muy pronto verás productos aquí.</p></div>`.s;
+        grid.innerHTML = html`<div class="cat-empty"><span>${icon('box', 44)}</span><p>Muy pronto verás productos aquí.</p></div>`.s;
       } else if (!list.length) {
-        grid.innerHTML = html`<div class="cat-empty"><span>🔎</span><p>No encontramos “${view.q}”. Prueba con otra palabra.</p></div>`.s;
+        grid.innerHTML = html`<div class="cat-empty"><span>${icon('search', 44)}</span><p>No encontramos “${view.q}”. Prueba con otra palabra.</p></div>`.s;
       } else {
         grid.innerHTML = list.map((p) => MZ.productCard(p, b).s).join('');
       }
@@ -100,7 +100,7 @@
       if (!preview && !silent) store.trackProductView(id);
 
       const imgs = p.images && p.images.length ? p.images : [cover(p)];
-      const msg = `Hola ${b.name} 👋 Vi tu catálogo y me interesa:\n*${p.name}*${p.price === '' ? '' : ' — ' + priceLabel(p, b)}\n¿Está disponible?`;
+      const msg = `Hola ${b.name}, vi tu catálogo y me interesa:\n*${p.name}*${p.price === '' ? '' : ' — ' + priceLabel(p, b)}\n¿Está disponible?`;
       const wrap = document.createElement('div');
       wrap.className = 'sheet-backdrop';
       wrap.innerHTML = html`
