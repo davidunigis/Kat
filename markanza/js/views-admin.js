@@ -1,10 +1,10 @@
-/* Markanza — pantallas del dueño del catálogo: inicio, bienvenida, panel, producto, mi negocio y compartir */
+/* Kanasta — pantallas del dueño del catálogo: inicio, bienvenida, panel, producto, mi negocio y compartir */
 (function () {
   const MZ = window.MZ;
   const { html, raw, icon, store, ui } = MZ;
   const views = (MZ.views = MZ.views || {});
 
-  const SWATCHES = ['#D94029', '#E8890C', '#B8860B', '#2E8B57', '#0F8B8D', '#2B6CB0', '#7A4DD8', '#C2417A', '#1B1B2F'];
+  const SWATCHES = ['#B5532F', '#C58B2A', '#2E7A55', '#0E3C4A', '#0F1C2E', '#5C1A2B', '#6B5B4B', '#2B6CB0', '#17181A'];
   const CURRENCIES = ['$', 'US$', '€', 'S/', 'Q', 'L', '₡', 'Bs', 'RD$'];
   const catalogUrl = (b) => location.href.split('#')[0] + '#/c/' + b.slug;
 
@@ -15,7 +15,7 @@
     return html`
       <div class="shell">
         <header class="topbar">
-          <a class="brand" href="#/panel">${MZ.logoMark(30)}<span>Markanza</span></a>
+          <a class="brand" href="#/panel" aria-label="Kanasta">${MZ.logoLockup(22)}</a>
           <nav class="nav" aria-label="Principal">
             ${tab('panel', 'Productos', 'box')}${tab('compartir', 'Compartir', 'share')}${tab('apariencia', 'Mi negocio', 'palette')}
           </nav>
@@ -38,14 +38,14 @@
 
   /* =============== Inicio (landing) =============== */
   views.landing = function (el) {
-    document.title = 'Markanza — Tu catálogo, listo para compartir';
+    document.title = 'Kanasta — Tu catálogo, listo para compartir';
     const has = store.hasBusiness();
     const P = MZ.DEMO_PHOTOS;
     const tiles = [['aguacate', 'Aguacate Hass', '$52 / kg'], ['jitomate', 'Jitomate saladette', '$360 / caja'], ['limon', 'Limón persa', '$28 / kg'], ['papa', 'Papa blanca', '$540 / costal']];
     MZ.mount(el, html`
       <div class="landing">
         <header class="l-nav">
-          <a class="brand" href="#/">${MZ.logoMark(32)}<span>Markanza</span></a>
+          <a class="brand" href="#/" aria-label="Kanasta">${MZ.logoLockup(24)}</a>
           <a class="btn btn-ghost btn-sm" href="${has ? '#/panel' : '#/bienvenida'}">${has ? 'Ir a mi panel' : 'Entrar'}</a>
         </header>
         <section class="hero">
@@ -79,7 +79,7 @@
             <li><span>3</span><h3>Comparte tu enlace</h3><p>Por WhatsApp o con un código QR. Tus clientes cotizan con un toque.</p></li>
           </ol>
         </section>
-        <footer class="l-foot">Markanza · prototipo</footer>
+        <footer class="l-foot">Kanasta · prototipo</footer>
       </div>`);
     el.onclick = async (e) => {
       if (!e.target.closest('[data-act="demo"]')) return;
@@ -91,10 +91,10 @@
 
   /* =============== Bienvenida (3 pasos) =============== */
   views.onboarding = function (el) {
-    document.title = 'Crea tu catálogo — Markanza';
+    document.title = 'Crea tu catálogo — Kanasta';
     if (store.hasBusiness()) return MZ.nav('/panel');
     let step = 0;
-    const d = { name: '', whatsapp: '', color: '#D94029', logo: '' };
+    const d = { name: '', whatsapp: '', color: '#B5532F', logo: '' };
 
     function render(error = '') {
       const body = [
@@ -104,7 +104,7 @@
             <input class="input input-lg" id="name" value="${d.name}" placeholder="Ej. Frutas y Verduras Don Beto" autocomplete="off" maxlength="40" aria-label="Nombre del negocio">
             ${error ? html`<p class="error">${error}</p>` : ''}
           </div>
-          <p class="addr">Tu dirección será <b>markanza.com/<span id="slug">${MZ.slugify(d.name) || 'tu-negocio'}</span></b></p>`,
+          <p class="addr">Tu dirección será <b>kanasta.com/<span id="slug">${MZ.slugify(d.name) || 'tu-negocio'}</span></b></p>`,
         html`<h1>¿Cuál es tu WhatsApp?</h1>
           <p class="lead">Aquí te llegarán los pedidos de tus clientes. Puedes cambiarlo cuando quieras.</p>
           <div class="field ${error ? 'has-error' : ''}">
@@ -128,7 +128,7 @@
 
       MZ.mount(el, html`
         <div class="onb">
-          <a class="brand" href="#/">${MZ.logoMark(30)}<span>Markanza</span></a>
+          <a class="brand" href="#/" aria-label="Kanasta">${MZ.logoLockup(22)}</a>
           <div class="onb-card">
             <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${step + 1}" aria-label="Paso ${step + 1} de 3"><i style="width:${((step + 1) / 3) * 100}%"></i></div>
             <p class="onb-step">Paso ${step + 1} de 3</p>
@@ -197,7 +197,7 @@
 
   views.dashboard = function (el) {
     const b = store.get().business;
-    document.title = 'Mis productos — Markanza';
+    document.title = 'Mis productos — Kanasta';
     const view = { q: '', cat: '' };
 
     function adminCard(p) {
@@ -327,7 +327,7 @@
     const isNew = id === 'nuevo';
     const existing = isNew ? null : store.product(id);
     if (!isNew && !existing) { ui.toast('No encontramos ese producto', 'error'); return MZ.nav('/panel'); }
-    document.title = (isNew ? 'Nuevo producto' : 'Editar producto') + ' — Markanza';
+    document.title = (isNew ? 'Nuevo producto' : 'Editar producto') + ' — Kanasta';
 
     const draft = isNew
       ? { id: MZ.uid(), name: '', price: '', unit: 'kg', minOrder: '', category: '', desc: '', available: true, images: [], createdAt: Date.now() }
@@ -496,7 +496,7 @@
   /* =============== Mi negocio (apariencia y datos) =============== */
   views.appearance = function (el) {
     const b0 = store.get().business;
-    document.title = 'Mi negocio — Markanza';
+    document.title = 'Mi negocio — Kanasta';
     const d = { ...b0 };
     let dirty = false;
 
@@ -527,7 +527,7 @@
           </section>
           <section>
             <div class="field" id="f-slug"><label for="slug">Dirección de tu catálogo</label>
-              <div class="affix affix-left"><span>markanza.com/</span><input class="input" id="slug" maxlength="40" value="${d.slug}"></div>
+              <div class="affix affix-left"><span>kanasta.com/</span><input class="input" id="slug" maxlength="40" value="${d.slug}"></div>
               <p class="hint">Solo letras, números y guiones.</p></div>
           </section>
           <div class="savebar"><button type="submit" class="btn btn-primary btn-lg">${icon('check', 20)} Guardar cambios</button></div>
@@ -601,7 +601,7 @@
         case 'import': $('#import').click(); break;
         case 'export': {
           const url = URL.createObjectURL(new Blob([store.exportJSON()], { type: 'application/json' }));
-          const link = Object.assign(document.createElement('a'), { href: url, download: `markanza-${b0.slug}.json` });
+          const link = Object.assign(document.createElement('a'), { href: url, download: `kanasta-${b0.slug}.json` });
           link.click(); URL.revokeObjectURL(url); break;
         }
         case 'demo':
@@ -618,7 +618,7 @@
   /* =============== Compartir =============== */
   views.share = function (el) {
     const b = store.get().business;
-    document.title = 'Compartir — Markanza';
+    document.title = 'Compartir — Kanasta';
     const url = catalogUrl(b);
     const defaultMsg = `¡Hola! Mira el catálogo de ${b.name}:`;
     let qr;
@@ -670,7 +670,7 @@
           const c = document.createElement('canvas'); c.width = c.height = size;
           const ctx = c.getContext('2d');
           ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size);
-          ctx.fillStyle = '#1B1B2F';
+          ctx.fillStyle = '#17181A';
           for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) ctx.fillRect(margin + k * cell, margin + r * cell, cell, cell);
           const link = Object.assign(document.createElement('a'), { href: c.toDataURL('image/png'), download: `qr-${b.slug}.png` });
           link.click(); store.markShared(); ui.toast('QR descargado');

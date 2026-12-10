@@ -1,6 +1,6 @@
-# Markanza — prototipo funcional
+# Kanasta — prototipo funcional
 
-Prototipo de **Markanza**: una web app para que un negocio cree su catálogo de productos (fotos, precio, descripción) y lo comparta con un enlace. Sus clientes lo ven desde el celular y piden por WhatsApp.
+Prototipo de **Kanasta** (nombre provisional, aún sin verificar en IMPI/OMPI): una web app para que un negocio cree su catálogo de productos (fotos, precio, descripción) y lo comparta con un enlace. Sus clientes lo ven desde el celular y piden por WhatsApp.
 
 La demo está pensada para **locatarios y mayoristas de la Central de Abasto de México**: frutas, verduras, chiles, granos y hierbas, con precio por kilo, caja, costal o manojo, y pedido mínimo.
 
@@ -9,7 +9,7 @@ Es HTML + CSS + JavaScript puro. **No hay que instalar nada** (ni Node, ni npm).
 ## Cómo abrirlo en Visual Studio Code
 
 **Opción 1 — Live Server (recomendada)**
-1. Abre la carpeta `markanza` en VS Code (`Archivo → Abrir carpeta`).
+1. Abre la carpeta `markanza` (el nombre de la carpeta no cambia) en VS Code (`Archivo → Abrir carpeta`).
 2. Instala la extensión **Live Server** (de Ritwick Dey).
 3. Clic derecho en `index.html` → **Open with Live Server**.
 4. Se abre en `http://127.0.0.1:5500`. Para verlo en tu celular, abre esa dirección con la IP de tu computador (misma red Wi‑Fi).
@@ -50,7 +50,7 @@ markanza/
 
 ## Diseño: Google Fonts
 
-- **Tipografía:** [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans).
+- **Tipografía:** [Jost](https://fonts.google.com/specimen/Jost). Identidad visual: propuesta A de la ronda 3 (`brand/ronda3/kanasta/`): grafito `#17181A`, terracota `#B5532F`, marfil `#F7F3EA`.
 - **Iconos:** [Material Symbols Rounded](https://fonts.google.com/icons). Para usar otro icono, busca su nombre en esa página y agrégalo en `js/ui.js` (objeto `ICONS`).
 - Se cargan desde internet (`<link>` en `index.html`), así que **necesitas conexión** para verlos bien.
 

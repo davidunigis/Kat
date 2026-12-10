@@ -1,4 +1,4 @@
-/* Markanza — utilidades generales (sin dependencias) */
+/* Kanasta — utilidades generales (sin dependencias) */
 (function () {
   const MZ = (window.MZ = window.MZ || {});
 
@@ -54,7 +54,7 @@
       v /= 255;
       return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
     });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 ? '#1B1B2F' : '#ffffff';
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 ? '#17181A' : '#ffffff';
   };
 
   /* Reduce y comprime una foto antes de guardarla (así el catálogo carga rápido) */

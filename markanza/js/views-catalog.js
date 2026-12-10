@@ -1,4 +1,4 @@
-/* Markanza — catálogo público: lo que ven los clientes de tu cliente */
+/* Kanasta — catálogo público: lo que ven los clientes de tu cliente */
 (function () {
   const MZ = window.MZ;
   const { html, raw, icon, store } = MZ;
@@ -76,7 +76,7 @@
             : ''}
         </div>
         <main class="cat-grid" data-grid></main>
-        <footer class="cat-foot">Catálogo creado con <strong>Markanza</strong></footer>
+        <footer class="cat-foot">Catálogo creado con <strong>Kanasta</strong></footer>
         ${hasWa
           ? html`<a class="fab" data-fab href="${waUrl(b, `Hola ${b.name}, vi tu catálogo y quisiera una cotización.`)}" target="_blank" rel="noopener">${icon('chat', 22)}<span>Escríbenos</span></a>`
           : ''}

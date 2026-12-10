@@ -1,9 +1,9 @@
-/* Markanza — datos del prototipo.
+/* Kanasta — datos del prototipo.
    Todo se guarda en el navegador (localStorage). En la versión real,
    estas mismas funciones hablarán con una base de datos (Supabase). */
 (function () {
   const MZ = window.MZ;
-  const KEY = 'markanza.proto.v1';
+  const KEY = 'markanza.proto.v1'; // se conserva el nombre antiguo para no perder los datos ya guardados
   const MAX_IMAGES = 6;
 
   const blank = () => ({
@@ -58,7 +58,7 @@
     createBusiness(data) {
       return commit((s) => {
         s.business = Object.assign(
-          { name: 'Mi negocio', slug: 'mi-negocio', whatsapp: '', color: '#D94029', logo: '', tagline: '', currency: '$' },
+          { name: 'Mi negocio', slug: 'mi-negocio', whatsapp: '', color: '#B5532F', logo: '', tagline: '', currency: '$' },
           data
         );
         s.business.slug = MZ.slugify(s.business.slug || s.business.name) || 'mi-catalogo';
@@ -149,7 +149,7 @@
       products.forEach((p, i) => { byProduct[p.id] = { views: 12 + ((i * 7) % 19), clicks: 2 + ((i * 3) % 6) }; });
       state = {
         business: {
-          name: 'Frutas y Verduras Don Beto', slug: 'don-beto', whatsapp: '525500000000', color: '#2E8B57', logo: '',
+          name: 'Frutas y Verduras Don Beto', slug: 'don-beto', whatsapp: '525500000000', color: '#2E7A55', logo: '',
           tagline: 'Mayoreo y medio mayoreo · Central de Abasto', currency: '$',
         },
         products,
