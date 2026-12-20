@@ -1,4 +1,4 @@
-/* Kanasta — enrutador. Cada "página" es una dirección con # (por ejemplo #/panel)
+/* Carlos — enrutador. Cada "página" es una dirección con # (por ejemplo #/panel)
    para que funcione abriendo index.html directamente, sin servidor. */
 (function () {
   const MZ = window.MZ;

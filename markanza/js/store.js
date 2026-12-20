@@ -1,4 +1,4 @@
-/* Kanasta — datos del prototipo.
+/* Carlos — datos del prototipo.
    Todo se guarda en el navegador (localStorage). En la versión real,
    estas mismas funciones hablarán con una base de datos (Supabase). */
 (function () {

@@ -1,4 +1,4 @@
-/* Kanasta — utilidades generales (sin dependencias) */
+/* Carlos — utilidades generales (sin dependencias) */
 (function () {
   const MZ = (window.MZ = window.MZ || {});
 
