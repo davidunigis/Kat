@@ -51,7 +51,7 @@
         <section class="hero">
           <div class="hero-copy">
             <span class="pill">${icon('sparkle', 16)} Hecho para locatarios y mayoristas</span>
-            <h1>Tu catálogo de mayoreo, listo en <em>minutos</em>.</h1>
+            <h1>Carlos, tu catálogo de mayoreo, listo en <em>minutos</em>.</h1>
             <p>Sube fotos de tu mercancía, pon el precio por kilo, caja o costal y comparte un enlace. Tus clientes ven lo que tienes hoy y te escriben directo por WhatsApp.</p>
             <div class="hero-cta">
               <a class="btn btn-primary btn-lg" href="${has ? '#/panel' : '#/bienvenida'}">${has ? 'Continuar con mi catálogo' : 'Crear mi catálogo gratis'} ${icon('arrow', 20)}</a>
